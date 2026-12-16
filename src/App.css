@@ -253,6 +253,11 @@ a {
     width: 100%;
     justify-content: center;
     gap: 28px;
+    display: none;
+  }
+
+  .navigation.open {
+    display: flex;
   }
 
   .header-status {
