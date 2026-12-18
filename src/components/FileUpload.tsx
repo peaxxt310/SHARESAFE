@@ -3,46 +3,67 @@ import { useRef, useState } from 'react'
 function FileUpload() {
     const fileInputRef = useRef<HTMLInputElement>(null)
     const [error, setError] = useState('')
+    const [selectedFile, setSelectedFile] = useState<File | null>(null)
 
+    function handleFile(file: File) {
+        const maxFileSize = 10 * 1024 * 1024
+        if (file.size === 0) {
+            setError('빈 파일은 업로드할 수 없습니다. 파일 내부를 다시 확인하세요.')
+            setSelectedFile(null)
+        }
+        else if (file.size > maxFileSize) {
+            setError('파일 크기는 10MB를 초과할 수 없습니다.')
+            setSelectedFile(null)
+        }
+        else {
+            const extension = file.name.split('.').pop()?.toLowerCase()
+            const allowedExtensions = ['csv', 'txt', 'json']
+            if (extension) {
+                const isAllowed = allowedExtensions.includes(extension)
+                if (isAllowed) {
+                    setError('')
+                    setSelectedFile(file)
+                } else {
+                    setError('지원하지 않는 파일 형식입니다.')
+                    setSelectedFile(null)
+                }
+            }
+            else {
+                setError('파일 확장자를 확인할 수 없습니다.')
+                setSelectedFile(null)
+            }
+        }
+
+    }
 
     return (
-        <section className="upload-section">
+        <section className="upload-section"
+            onDragOver={(event) => {
+                event.preventDefault()
+            }}
+            onDrop={(event) => {
+                event.preventDefault()
+                const file = event.dataTransfer.files[0]
+                if (!file) {
+                    return
+                }
+                handleFile(file)
+            }}>
             <div className="upload-icon">↑</div>
             <h2>검사할 파일을 선택하세요</h2>
             <p>파일을 이곳에 끌어다 놓거나 파일 선택 버튼을 눌러주세요.</p>
 
             <input
-                type="file" accept=".csv,.txt,.json"
+                type="file" className="file-input" accept=".csv,.txt,.json"
                 ref={fileInputRef}
                 onChange={(event) => {
                     const file = event.target.files?.[0]
-                    console.log(file?.name)
-                    console.log(file?.size)
-                    console.log(file?.type)
-                    const fileSizeMB = file ? file.size / (1024 * 1024) : 0
-                    const maxFileSize = 10 * 1024 * 1024
                     if (!file) {
                         return
                     }
-                    if (file.size > maxFileSize) {
-                        setError('파일 크기는 10MB를 초과할 수 없습니다.')
-                    }
-                    else {
-                        const extension = file.name.split('.').pop()?.toLowerCase()
-                        const allowedExtensions = ['csv', 'txt', 'json']
-                        if (extension) {
-                            const isAllowed = allowedExtensions.includes(extension)
-                            if (isAllowed) {
-                                setError('')
-                            } else {
-                                setError('지원하지 않는 파일 형식입니다.')
-                            }
-                        }
-                        else {
-                            setError('파일 확장자를 확인할 수 없습니다.')
-                        }
-                    }
-                    console.log(fileSizeMB.toFixed(2))
+                    /** 파일 선택창 초기화 */
+                    event.target.value = ''
+                    handleFile(file)
                 }
                 } />
 
@@ -54,6 +75,13 @@ function FileUpload() {
             <span className="file-types">
                 지원 형식: CSV · TXT · JSON
             </span>
+
+            {selectedFile && (
+                <div className="selected-file">
+                    <p>선택된 파일: {selectedFile.name}</p>
+                    <p>파일 크기: {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB </p>
+                </div>
+            )}
             {error && <p className="error-message">{error}</p>}
         </section>
     )
