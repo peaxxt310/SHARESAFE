@@ -153,6 +153,11 @@ a {
   text-align: center;
 }
 
+.upload-section.dragging {
+  border-color: #4b9de8;
+  background-color: #eef7ff;
+}
+
 .upload-icon {
   width: 54px;
   height: 54px;
@@ -291,4 +296,43 @@ a {
     gap: 10px;
     flex-wrap: wrap;
   }
+}
+
+.selected-file {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border: 1px solid #d8e7f5;
+  border-radius: 12px;
+  background-color: #f5f9fd;
+  text-align: left;
+}
+
+.file-info,
+.file-size {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.selected-file p {
+  margin: 4px 0;
+  color: #334b68;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.error-message {
+  width: 100%;
+  max-width: 420px;
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px solid #f2caca;
+  border-radius: 10px;
+  background-color: #fff5f5;
+  color: #c0392b;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
 }

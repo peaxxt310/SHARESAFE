@@ -4,6 +4,7 @@ function FileUpload() {
     const fileInputRef = useRef<HTMLInputElement>(null)
     const [error, setError] = useState('')
     const [selectedFile, setSelectedFile] = useState<File | null>(null)
+    const [isDragging, setIsDragging] = useState(false)
 
     function handleFile(file: File) {
         const maxFileSize = 10 * 1024 * 1024
@@ -37,12 +38,19 @@ function FileUpload() {
     }
 
     return (
-        <section className="upload-section"
+        <section className={`upload-section ${isDragging ? 'dragging' : ''}`}
             onDragOver={(event) => {
                 event.preventDefault()
             }}
+            onDragEnter={() => setIsDragging(true)}
+            onDragLeave={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                    setIsDragging(false)
+                }
+            }}
             onDrop={(event) => {
                 event.preventDefault()
+                setIsDragging(false)
                 const file = event.dataTransfer.files[0]
                 if (!file) {
                     return
@@ -78,8 +86,12 @@ function FileUpload() {
 
             {selectedFile && (
                 <div className="selected-file">
-                    <p>선택된 파일: {selectedFile.name}</p>
-                    <p>파일 크기: {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB </p>
+                    <div className="file-info">
+                        <p>선택된 파일: {selectedFile.name}</p>
+                    </div>
+                    <div className="file-size">
+                        <p>파일 크기: {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB </p>
+                    </div>
                 </div>
             )}
             {error && <p className="error-message">{error}</p>}
