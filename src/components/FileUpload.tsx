@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react'
+import { readFile } from '../features/file/fileReader'
+import { parseTxt } from '../features/parser/parseTxt'
 
 function FileUpload() {
     const fileInputRef = useRef<HTMLInputElement>(null)
@@ -6,7 +8,7 @@ function FileUpload() {
     const [selectedFile, setSelectedFile] = useState<File | null>(null)
     const [isDragging, setIsDragging] = useState(false)
 
-    function handleFile(file: File) {
+    async function handleFile(file: File) {
         const maxFileSize = 10 * 1024 * 1024
         if (file.size === 0) {
             setError('빈 파일은 업로드할 수 없습니다. 파일 내부를 다시 확인하세요.')
@@ -24,7 +26,18 @@ function FileUpload() {
                 if (isAllowed) {
                     setError('')
                     setSelectedFile(file)
-                } else {
+                    try {
+                        const content = await readFile(file)
+                        parseTxt(content)
+                    } catch (error) {
+                        if (error instanceof Error) {
+                            setError(error.message)
+                        } else {
+                            setError('파일을 처리하는 중 알 수 없는 오류가 발생했습니다.')
+                        }
+                    }
+                }
+                else {
                     setError('지원하지 않는 파일 형식입니다.')
                     setSelectedFile(null)
                 }
