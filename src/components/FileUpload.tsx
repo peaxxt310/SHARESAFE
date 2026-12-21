@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { readFile } from '../features/file/fileReader'
 import { parseTxt } from '../features/parser/parseTxt'
+import { parseCsv } from '../features/parser/parseCsv'
 
 function FileUpload() {
     const fileInputRef = useRef<HTMLInputElement>(null)
@@ -28,8 +29,19 @@ function FileUpload() {
                     setSelectedFile(file)
                     try {
                         const content = await readFile(file)
-                        parseTxt(content)
+                        if (extension === 'txt') {
+                            const result = parseTxt(content)
+                            console.log('TXT 파싱 결과:', result)
+                        } else if (extension === 'csv') {
+                            console.log('CSV 처리 시작')
+
+                            const result = parseCsv(content)
+
+                            console.log('CSV 파싱 성공:', result)
+                        }
                     } catch (error) {
+                        console.log('바깥쪽 catch 실행:', error)
+
                         if (error instanceof Error) {
                             setError(error.message)
                         } else {
