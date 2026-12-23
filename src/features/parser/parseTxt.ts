@@ -1,8 +1,17 @@
+import type { ParserResult, TxtLocation } from './parserTypes'
 
-export function parseTxt(content: string) {
-    // 문자열을 줄 단위로 분리
+export function parseTxt(content: string): ParserResult<string[]> {
     const lines = content.split(/\r?\n/)
-    return lines.map((line, index) => {
-        return { lineNumber: index + 1, content: line }
-    })
+
+    const locations: TxtLocation[] = lines.map((line, index) => ({
+        type: 'txt',
+        lineNumber: index + 1,
+        value: line,
+    }))
+
+    return {
+        data: lines,
+        locations,
+        errors: [],
+    }
 }

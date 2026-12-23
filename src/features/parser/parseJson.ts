@@ -1,8 +1,4 @@
-
-type JsonLocation = {
-    path: string
-    value: string
-}
+import type { ParserResult, JsonLocation } from './parserTypes'
 
 function extractStrings(
     value: unknown,
@@ -11,6 +7,7 @@ function extractStrings(
 ): void {
     if (typeof value === 'string') {
         locations.push({
+            type: 'json',
             path,
             value,
         })
@@ -35,7 +32,7 @@ function extractStrings(
     }
 }
 
-export function parseJson(content: string) {
+export function parseJson(content: string): ParserResult<unknown> {
     if (content.trim() === '') {
         throw new Error('JSON 데이터가 비어 있습니다.')
     }

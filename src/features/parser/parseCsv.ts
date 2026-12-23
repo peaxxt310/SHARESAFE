@@ -1,13 +1,10 @@
 import Papa from 'papaparse'
+import type { ParserResult, CsvLocation } from './parserTypes'
 
-type CsvLocation = {
-    row: number
-    column: number
-    header: string | null
-    value: string
-}
-
-export function parseCsv(content: string, hasHeader: boolean = true) {
+export function parseCsv(
+    content: string,
+    hasHeader: boolean = true
+): ParserResult<string[][] | Record<string, string>[]> {
     const rows: string[][] = []
     const rowNumbers: number[] = []
     const errors: Papa.ParseError[] = []
@@ -41,7 +38,6 @@ export function parseCsv(content: string, hasHeader: boolean = true) {
 
             const row = result.data
 
-            // 빈 행은 데이터에서 제외
             if (row.every((value) => value.trim() === '')) {
                 return
             }
@@ -79,6 +75,7 @@ export function parseCsv(content: string, hasHeader: boolean = true) {
     dataRows.forEach((row, rowIndex) => {
         row.forEach((value, columnIndex) => {
             locations.push({
+                type: 'csv',
                 row: dataRowNumbers[rowIndex],
                 column: columnIndex + 1,
                 header: headers?.[columnIndex] ?? null,
@@ -90,6 +87,6 @@ export function parseCsv(content: string, hasHeader: boolean = true) {
     return {
         data,
         locations,
-        errors,
+        errors: [],
     }
 }
