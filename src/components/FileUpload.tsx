@@ -3,6 +3,7 @@ import { readFile } from '../features/file/fileReader'
 import { parseTxt } from '../features/parser/parseTxt'
 import { parseCsv } from '../features/parser/parseCsv'
 import { parseJson } from '../features/parser/parseJson'
+import { detectSensitiveData } from '../features/detection/detectionEngine'
 
 function FileUpload() {
     const fileInputRef = useRef<HTMLInputElement>(null)
@@ -33,15 +34,21 @@ function FileUpload() {
                         if (extension === 'txt') {
                             console.log('TXT 처리 시작')
                             const result = parseTxt(content)
-                            console.log('TXT 파싱 결과:', result)
+                            const findings = detectSensitiveData(result.locations)
+
+                            console.log('TXT 탐지 완료:', findings.length, '건')
                         } else if (extension === 'csv') {
                             console.log('CSV 처리 시작')
                             const result = parseCsv(content)
-                            console.log('CSV 파싱 성공:', result)
+                            const findings = detectSensitiveData(result.locations)
+
+                            console.log('CSV 탐지 완료:', findings.length, '건')
                         } else if (extension === 'json') {
                             console.log('JSON 처리 시작')
                             const result = parseJson(content)
-                            console.log('JSON 파싱 성공:', result)
+                            const findings = detectSensitiveData(result.locations)
+
+                            console.log('JSON 탐지 완료:', findings.length, '건')
                         }
                     } catch (error) {
                         console.log('바깥쪽 catch 실행:', error)
