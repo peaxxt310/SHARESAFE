@@ -336,3 +336,218 @@ a {
   line-height: 1.5;
   text-align: left;
 }
+
+
+/* Scan Results */
+
+.scan-results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.risk-summary,
+.finding-list {
+  padding: 28px;
+  border: 1px solid #e5edf5;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.risk-summary-header,
+.finding-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.risk-summary-header h2,
+.finding-header h2 {
+  margin: 0;
+  color: #253e58;
+  font-size: 18px;
+}
+
+.risk-summary-header span,
+.finding-header>span {
+  color: #8193a7;
+  font-size: 13px;
+}
+
+.risk-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.risk-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 12px;
+  border-radius: 12px;
+}
+
+.risk-card strong {
+  font-size: 30px;
+}
+
+.risk-card>span:last-child {
+  font-size: 12px;
+}
+
+.risk-high {
+  background: #fff1f1;
+  color: #d65d5d;
+}
+
+.risk-medium {
+  background: #fff8e9;
+  color: #c28a32;
+}
+
+.risk-low {
+  background: #eef7ff;
+  color: #5796c9;
+}
+
+.risk-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.finding-header {
+  margin-bottom: 18px;
+}
+
+.finding-header p {
+  margin: 7px 0 0;
+  color: #94a1b1;
+  font-size: 13px;
+}
+
+.finding-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.finding-filters select {
+  min-width: 130px;
+  padding: 10px 12px;
+  border: 1px solid #dce6ef;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #52677e;
+  font-size: 13px;
+}
+
+.finding-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.finding-item {
+  padding: 18px;
+  border: 1px solid #e8eef5;
+  border-radius: 10px;
+  background: #fbfdff;
+}
+
+.finding-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.finding-item-header strong {
+  color: #334b68;
+  font-size: 14px;
+}
+
+.risk-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.risk-badge-high {
+  background: #fff0f0;
+  color: #d65d5d;
+}
+
+.risk-badge-medium {
+  background: #fff7e8;
+  color: #c28a32;
+}
+
+.risk-badge-low {
+  background: #edf7ff;
+  color: #5796c9;
+}
+
+.finding-preview {
+  margin: 14px 0 8px;
+  color: #52677e;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.finding-location {
+  color: #94a1b1;
+  font-size: 12px;
+}
+
+.finding-empty {
+  padding: 35px 12px;
+  text-align: center;
+  color: #94a1b1;
+  font-size: 13px;
+}
+
+.scanning-message {
+  margin-top: 20px !important;
+  color: #4b96d0 !important;
+}
+
+.upload-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 650px) {
+
+  .risk-summary,
+  .finding-list {
+    padding: 20px 16px;
+  }
+
+  .risk-summary-grid {
+    gap: 8px;
+  }
+
+  .risk-card {
+    padding: 18px 8px;
+  }
+
+  .risk-card strong {
+    font-size: 24px;
+  }
+
+  .finding-filters {
+    flex-direction: column;
+  }
+
+  .finding-filters select {
+    width: 100%;
+  }
+}
