@@ -77,6 +77,7 @@ export function parseCsv(
             locations.push({
                 type: 'csv',
                 row: dataRowNumbers[rowIndex],
+                dataRowIndex: rowIndex,
                 column: columnIndex + 1,
                 header: headers?.[columnIndex] ?? null,
                 value,

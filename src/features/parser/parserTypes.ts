@@ -7,6 +7,7 @@ export type TxtLocation = {
 export type CsvLocation = {
     type: 'csv'
     row: number
+    dataRowIndex: number
     column: number
     header: string | null
     value: string
