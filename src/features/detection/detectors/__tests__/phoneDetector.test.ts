@@ -70,6 +70,7 @@ describe('detectPhones', () => {
             {
                 type: 'csv',
                 row: 2,
+                dataRowIndex: 0,
                 column: 3,
                 header: 'phone',
                 value: '010-1234-5678',

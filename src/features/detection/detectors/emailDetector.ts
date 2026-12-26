@@ -1,6 +1,7 @@
 
 import type { ParserLocation } from '../../parser/parserTypes'
 import type { DetectionResult } from '../detectionTypes'
+import { maskEmail } from '../../masking/maskEmail'
 
 export function detectEmails(
     locations: ParserLocation[]
@@ -22,10 +23,7 @@ export function detectEmails(
                 id: `email-${index}-${start}`,
                 type: 'email',
                 value,
-                preview: value.replace(
-                    /^(.).+(@.*)$/,
-                    '$1***$2'
-                ),
+                preview: maskEmail(value),
                 location,
                 start,
                 end,

@@ -7,5 +7,5 @@ export function maskPhone(value: string): string {
 
     const [, prefix, , suffix] = match
 
-    return `${prefix}-*-${suffix}`
+    return `${prefix}-****-${suffix}`
 }

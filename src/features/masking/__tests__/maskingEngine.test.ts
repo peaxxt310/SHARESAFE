@@ -69,19 +69,19 @@ describe('maskDetections', () => {
             ['email-0-0']
         )
 
-        expect(result[0].value).toBe('u@example.com')
+        expect(result[0].value).toBe('u**r@example.com')
         expect(result[1].value).toBe('010-1234-5678')
     })
 
     it('여러 유형의 선택 항목을 마스킹한다', () => {
         const result = maskDetections(
             mockDetections,
-            ['email-0-0', 'phone-1-0', 'token-3-0']
+            ['email-0-0', 'phone-1-0', 'rrn-2-0', 'token-3-0']
         )
 
-        expect(result[0].value).toBe('u@example.com')
-        expect(result[1].value).toBe('010-*-5678')
-        expect(result[2].value).toBe('900101-1234567')
+        expect(result[0].value).toBe('u**r@example.com')
+        expect(result[1].value).toBe('010-****-5678')
+        expect(result[2].value).toBe('900101-1******')
         expect(result[3].value).toBe('[REDACTED_TOKEN]')
     })
 

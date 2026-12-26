@@ -18,7 +18,7 @@ describe('detectEmails', () => {
         expect(results[0]).toMatchObject({
             type: 'email',
             value: 'test@example.com',
-            preview: 't***@example.com',
+            preview: 't**t@example.com',
             riskLevel: 'medium',
         })
     })
@@ -56,6 +56,7 @@ describe('detectEmails', () => {
             {
                 type: 'csv',
                 row: 2,
+                dataRowIndex: 0,
                 column: 3,
                 header: 'email',
                 value: 'test@example.com',

@@ -1,9 +1,11 @@
 
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { scanFile } from '../features/scan/scanService'
 import type { ScanResult } from '../features/scan/scanService'
+import { applyMasking } from '../features/masking/applyMasking'
 import RiskSummaryCard from '../features/scan/components/RiskSummaryCard'
 import FindingList from '../features/scan/components/FindingList'
+import MaskingPreview from '../features/masking/components/MaskingPreview'
 
 function FileUpload() {
     const fileInputRef = useRef<HTMLInputElement>(null)
@@ -13,12 +15,24 @@ function FileUpload() {
     const [isDragging, setIsDragging] = useState(false)
     const [isScanning, setIsScanning] = useState(false)
     const [scanResult, setScanResult] = useState<ScanResult | null>(null)
+    const [selectedIds, setSelectedIds] = useState<string[]>([])
+
+    const maskedData = useMemo(() => {
+        if (!scanResult) return null
+
+        return applyMasking(
+            scanResult.parsedData,
+            scanResult.detections,
+            selectedIds
+        )
+    }, [scanResult, selectedIds])
 
     async function handleFile(file: File) {
         const maxFileSize = 10 * 1024 * 1024
 
         setError('')
         setScanResult(null)
+        setSelectedIds([])
 
         if (file.size === 0) {
             setError('빈 파일은 업로드할 수 없습니다.')
@@ -135,7 +149,20 @@ function FileUpload() {
             {scanResult && (
                 <div className="scan-results">
                     <RiskSummaryCard summary={scanResult.summary} />
-                    <FindingList detections={scanResult.detections} />
+
+                    <FindingList
+                        detections={scanResult.detections}
+                        selectedIds={selectedIds}
+                        onSelectionChange={setSelectedIds}
+                    />
+
+                    <MaskingPreview
+                        originalData={scanResult.parsedData}
+                        maskedData={maskedData}
+                        selectedCount={selectedIds.length}
+                        fileName={scanResult.fileName}
+                        fileType={scanResult.fileType}
+                    />
                 </div>
             )}
         </>

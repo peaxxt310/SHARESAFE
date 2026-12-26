@@ -54,7 +54,7 @@ describe('applyMasking', () => {
             ['email-1']
         ) as string[]
 
-        expect(result[0]).toBe('이메일: t@example.com')
+        expect(result[0]).toBe('이메일: t**t@example.com')
         expect(result[1]).toBe('전화번호: 010-1234-5678')
     })
 
@@ -87,7 +87,7 @@ describe('applyMasking', () => {
             ['phone-1']
         ) as typeof original
 
-        expect(result[0].phone).toBe('010-*-5678')
+        expect(result[0].phone).toBe('010-****-5678')
         expect(result[0].name).toBe('홍길동')
     })
 
@@ -119,7 +119,7 @@ describe('applyMasking', () => {
             ['email-1']
         ) as typeof original
 
-        expect(result.user.email).toBe('t@example.com')
+        expect(result.user.email).toBe('t**t@example.com')
     })
 
     it('선택하지 않은 탐지 항목은 마스킹하지 않는다', () => {
@@ -205,6 +205,6 @@ describe('applyMasking', () => {
             ['email-1', 'phone-1']
         ) as string[]
 
-        expect(result[0]).toBe('t@example.com / 010-*-5678')
+        expect(result[0]).toBe('t**t@example.com / 010-****-5678')
     })
 })

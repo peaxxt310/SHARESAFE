@@ -44,6 +44,7 @@ describe('detectSensitiveData', () => {
             {
                 type: 'csv',
                 row: 2,
+                dataRowIndex: 0,
                 column: 3,
                 header: 'email',
                 value: 'test@example.com',

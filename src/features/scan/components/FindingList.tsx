@@ -4,6 +4,8 @@ import type { DetectionResult, DetectionType, RiskLevel } from '../../detection/
 
 type FindingListProps = {
     detections: DetectionResult[]
+    selectedIds: string[]
+    onSelectionChange: (selectedIds: string[]) => void
 }
 
 const detectionLabels: Record<DetectionType, string> = {
@@ -32,7 +34,11 @@ function getLocation(location: DetectionResult['location']): string {
     }
 }
 
-function FindingList({ detections }: FindingListProps) {
+function FindingList({
+    detections,
+    selectedIds,
+    onSelectionChange,
+}: FindingListProps) {
     const [typeFilter, setTypeFilter] = useState('all')
     const [riskFilter, setRiskFilter] = useState('all')
     const [sortOrder, setSortOrder] = useState('high')
@@ -67,12 +73,50 @@ function FindingList({ detections }: FindingListProps) {
         })
     }, [detections, typeFilter, riskFilter, sortOrder])
 
+    function toggleSelection(id: string) {
+        const isSelected = selectedIds.includes(id)
+
+        if (isSelected) {
+            onSelectionChange(
+                selectedIds.filter((selectedId) => selectedId !== id)
+            )
+        } else {
+            onSelectionChange([...selectedIds, id])
+        }
+    }
+
+    function toggleAllSelection() {
+        const filteredIds = filteredDetections.map(
+            (detection) => detection.id
+        )
+
+        const allSelected = filteredIds.every(
+            (id) => selectedIds.includes(id)
+        )
+
+        if (allSelected) {
+            onSelectionChange(
+                selectedIds.filter((id) => !filteredIds.includes(id))
+            )
+        } else {
+            onSelectionChange(
+                [...new Set([...selectedIds, ...filteredIds])]
+            )
+        }
+    }
+
+    const allFilteredSelected =
+        filteredDetections.length > 0 &&
+        filteredDetections.every(
+            (detection) => selectedIds.includes(detection.id)
+        )
+
     return (
         <section className="finding-list">
             <div className="finding-header">
                 <div>
                     <h2>탐지 결과</h2>
-                    <p>민감정보가 탐지된 항목을 확인하세요.</p>
+                    <p>민감정보가 탐지된 항목을 확인하고 마스킹할 항목을 선택하세요.</p>
                 </div>
 
                 <span>{filteredDetections.length}건 표시</span>
@@ -110,6 +154,22 @@ function FindingList({ detections }: FindingListProps) {
                 </select>
             </div>
 
+            <div className="finding-selection">
+                <label>
+                    <input
+                        type="checkbox"
+                        checked={allFilteredSelected}
+                        onChange={toggleAllSelection}
+                        disabled={filteredDetections.length === 0}
+                    />
+                    현재 표시된 항목 전체 선택
+                </label>
+
+                <span>
+                    {selectedIds.length}개 항목 선택됨
+                </span>
+            </div>
+
             {filteredDetections.length === 0 ? (
                 <div className="finding-empty">
                     <p>조건에 맞는 탐지 결과가 없습니다.</p>
@@ -122,9 +182,16 @@ function FindingList({ detections }: FindingListProps) {
                             key={detection.id}
                         >
                             <div className="finding-item-header">
-                                <strong>
-                                    {detectionLabels[detection.type]}
-                                </strong>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        checked={selectedIds.includes(detection.id)}
+                                        onChange={() => toggleSelection(detection.id)}
+                                    />
+                                    <strong>
+                                        {detectionLabels[detection.type]}
+                                    </strong>
+                                </label>
 
                                 <span className={`risk-badge risk-badge-${detection.riskLevel}`}>
                                     {riskLabels[detection.riskLevel]}

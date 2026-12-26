@@ -22,6 +22,7 @@ describe('parseCsv', () => {
         expect(result.locations).toContainEqual({
             type: 'csv',
             row: 2,
+            dataRowIndex: 0,
             column: 1,
             header: 'name',
             value: '홍길동',
@@ -42,6 +43,7 @@ describe('parseCsv', () => {
         expect(result.locations).toContainEqual({
             type: 'csv',
             row: 1,
+            dataRowIndex: 0,
             column: 2,
             header: null,
             value: 'test@example.com',
@@ -57,6 +59,7 @@ describe('parseCsv', () => {
         expect(result.locations).toContainEqual({
             type: 'csv',
             row: 4,
+            dataRowIndex: 1,
             column: 1,
             header: 'name',
             value: '김철수',

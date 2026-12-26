@@ -65,6 +65,7 @@ describe('detectRrns', () => {
             {
                 type: 'csv',
                 row: 2,
+                dataRowIndex: 0,
                 column: 3,
                 header: 'rrn',
                 value: '900101-1234567',

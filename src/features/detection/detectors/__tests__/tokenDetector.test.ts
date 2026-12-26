@@ -66,6 +66,7 @@ describe('detectTokens', () => {
             {
                 type: 'csv',
                 row: 2,
+                dataRowIndex: 0,
                 column: 3,
                 header: 'api_key',
                 value: 'sk_test_abcdefghijklmnopqrstuvwxyz',
