@@ -6,6 +6,7 @@ import { applyMasking } from '../features/masking/applyMasking'
 import RiskSummaryCard from '../features/scan/components/RiskSummaryCard'
 import FindingList from '../features/scan/components/FindingList'
 import MaskingPreview from '../features/masking/components/MaskingPreview'
+import { validateFile } from '../features/file/fileValidator'
 
 function FileUpload() {
     const fileInputRef = useRef<HTMLInputElement>(null)
@@ -51,6 +52,17 @@ function FileUpload() {
 
         if (!extension || !allowedExtensions.includes(extension)) {
             setError('지원하지 않는 파일 형식입니다.')
+            setSelectedFile(null)
+            return
+        }
+        try {
+            validateFile(file)
+        } catch (error) {
+            setError(
+                error instanceof Error
+                    ? error.message
+                    : '파일을 검증하는 중 오류가 발생했습니다.'
+            )
             setSelectedFile(null)
             return
         }
