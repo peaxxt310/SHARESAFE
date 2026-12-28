@@ -1,0 +1,14 @@
+{
+    "users": [
+        {
+            "name": "홍길동",
+            "email": "customer@example.com",
+            "phone": "010-1234-5678"
+        },
+        {
+            "name": "김철수",
+            "email": "tester@example.com",
+            "phone": "010-9876-5432"
+        }
+    ]
+}

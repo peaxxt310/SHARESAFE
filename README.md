@@ -1,75 +1,190 @@
-# React + TypeScript + Vite
+# SHARESAFE
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> 민감정보가 포함된 파일을 브라우저에서 검사하고, 원하는 항목만 마스킹하여 안전하게 다운로드할 수 있는 웹 서비스
 
-Currently, two official plugins are available:
+## 1. 프로젝트 소개
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+SHARESAFE는 파일에 포함된 개인정보 및 민감정보를 탐지하고, 사용자가 선택한 항목을 마스킹할 수 있도록 지원하는 웹 서비스입니다.
 
-## React Compiler
+CSV, TXT, JSON 파일을 업로드하면 이메일, 전화번호, 주민등록번호 형식, API Key 및 Token 패턴을 검사합니다.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+탐지 결과는 위험도에 따라 분류되며, 사용자는 원하는 항목만 선택하여 마스킹한 뒤 수정된 파일을 다운로드할 수 있습니다.
 
-## Expanding the ESLint configuration
+**주요 목표**
+- 파일에 포함된 민감정보를 빠르게 탐지
+- 탐지된 정보의 위치와 위험도 제공
+- 사용자가 선택한 항목만 개별 마스킹
+- 원본 데이터를 유지하면서 수정된 파일 별도 생성
+- 브라우저 내부에서 파일 처리
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 2. 주요 기능
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 파일 업로드 및 검사
+- CSV, TXT, JSON 파일 지원
+- 파일 확장자 및 크기 검증
+- 빈 파일 업로드 방지
+- 최대 파일 크기 10MB 제한
+- 파일 형식에 따른 자동 파싱
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 민감정보 탐지
+| 탐지 유형 | 설명 | 위험도 |
+|---|---|---|
+| 이메일 | 이메일 주소 패턴 | Medium |
+| 전화번호 | 국내 전화번호 패턴 | Medium |
+| 주민등록번호 | 주민등록번호 형식 패턴 | High |
+| API Key / Token | API 키 및 토큰 의심 패턴 | High |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 검사 결과
+- 전체 탐지 건수 표시
+- 위험도별 탐지 건수 표시
+- 탐지 유형 및 위치 표시
+- CSV 행·열 위치 표시
+- JSONPath 기반 데이터 위치 표시
 
+### 민감정보 마스킹
+- 탐지 항목별 선택 및 해제
+- 선택한 항목만 마스킹
+- 원본 데이터와 마스킹 결과 비교
+- 원본 데이터 불변성 유지
+
+### 파일 다운로드
+- 마스킹된 CSV 다운로드
+- 마스킹된 TXT 다운로드
+- 마스킹된 JSON 다운로드
+- 원본 파일과 별도 파일 생성
+
+## 3. 기술 스택
+
+| 구분 | 기술 |
+|---|---|
+| Frontend | React |
+| Language | TypeScript |
+| Build Tool | Vite |
+| CSV Parser | PapaParse |
+| Unit Test | Vitest |
+| E2E Test | Playwright |
+| Deployment | Vercel 예정 |
+
+## 4. 실행 방법
+
+### 1) 저장소 복제
+
+```bash
+git clone https://github.com/peaxxt310/SHARESAFE.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### 2) 프로젝트 폴더 이동
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd SHARESAFE
 ```
+
+### 3) 패키지 설치
+
+```bash
+npm install
+```
+
+### 4) 개발 서버 실행
+
+```bash
+npm run dev
+```
+
+브라우저에서 터미널에 표시되는 로컬 주소로 접속합니다.
+
+## 5. 테스트
+
+### Vitest
+
+전체 단위 및 통합 테스트 실행:
+
+```bash
+npm test -- --run
+```
+
+### Playwright
+
+브라우저 기반 E2E 테스트 실행:
+
+```bash
+npx playwright test
+```
+
+테스트 결과 확인:
+
+- Vitest: 18개 테스트 파일, 80개 테스트 통과
+- Playwright: 13개 E2E 테스트 통과
+
+### TypeScript 검사
+
+```bash
+npx tsc --noEmit
+```
+
+### 프로덕션 빌드
+
+```bash
+npm run build
+```
+
+## 6. 개인정보 보호
+
+SHARESAFE는 사용자가 업로드한 파일을 브라우저 내부에서 처리하도록 설계되었습니다.
+
+- 파일 내용을 외부 서버로 업로드하는 기능을 구현하지 않았습니다.
+- 외부 AI 분석 API를 사용하지 않습니다.
+- 민감정보의 실제 값을 콘솔에 출력하지 않도록 합니다.
+- 마스킹 결과는 원본 데이터와 분리하여 생성합니다.
+
+실제 개인정보나 실제 API Key를 사용하지 말고 테스트용 가상 데이터를 이용하는 것을 권장합니다.
+
+## 7. 프로젝트 구조
+
+```text
+SHARESAFE/
+├── e2e/
+│   └── fixtures/
+├── src/
+│   ├── components/
+│   ├── features/
+│   │   ├── detection/
+│   │   ├── file/
+│   │   ├── masking/
+│   │   ├── parser/
+│   │   └── scan/
+│   ├── pages/
+│   ├── App.tsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.tsx
+├── e2e/
+│   ├── home.spec.ts
+│   ├── upload.spec.ts
+│   └── responsive.spec.ts
+├── playwright.config.ts
+├── package.json
+├── README.md
+└── vite.config.ts
+```
+
+## 8. 개발 진행 현황
+
+- [x] 프로젝트 기본 구성
+- [x] 화면 및 공통 레이아웃
+- [x] 파일 입력 및 유효성 검사
+- [x] CSV / TXT / JSON 파서 구현
+- [x] 민감정보 탐지 엔진
+- [x] 검사 결과 및 위험도 분류
+- [x] 민감정보 마스킹
+- [x] 마스킹 파일 다운로드
+- [x] 단위 및 통합 테스트
+- [x] Playwright E2E 테스트
+- [x] 반응형 화면 테스트
+- [ ] 최종 배포 및 배포 환경 검증
+
+---
+
+## License
+
+개인 프로젝트
