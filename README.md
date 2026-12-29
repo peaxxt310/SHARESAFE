@@ -1,6 +1,8 @@
 # SHARESAFE
 
-> 민감정보가 포함된 파일을 브라우저에서 검사하고, 원하는 항목만 마스킹하여 안전하게 다운로드할 수 있는 웹 서비스
+> 민감정보가 포함된 파일을 브라우저에서 검사하고, 원하는 항목만 마스킹하여 수정된 파일을 다운로드할 수 있는 웹 서비스
+
+<https://sharesafe-kv3a93she-peaxxt.vercel.app>
 
 ## 1. 프로젝트 소개
 
@@ -11,7 +13,7 @@ CSV, TXT, JSON 파일을 업로드하면 이메일, 전화번호, 주민등록�
 탐지 결과는 위험도에 따라 분류되며, 사용자는 원하는 항목만 선택하여 마스킹한 뒤 수정된 파일을 다운로드할 수 있습니다.
 
 **주요 목표**
-- 파일에 포함된 민감정보를 빠르게 탐지
+- 파일에 포함된 민감정보 탐지
 - 탐지된 정보의 위치와 위험도 제공
 - 사용자가 선택한 항목만 개별 마스킹
 - 원본 데이터를 유지하면서 수정된 파일 별도 생성
@@ -27,6 +29,7 @@ CSV, TXT, JSON 파일을 업로드하면 이메일, 전화번호, 주민등록�
 - 파일 형식에 따른 자동 파싱
 
 ### 민감정보 탐지
+
 | 탐지 유형 | 설명 | 위험도 |
 |---|---|---|
 | 이메일 | 이메일 주소 패턴 | Medium |
@@ -61,11 +64,20 @@ CSV, TXT, JSON 파일을 업로드하면 이메일, 전화번호, 주민등록�
 | Language | TypeScript |
 | Build Tool | Vite |
 | CSV Parser | PapaParse |
-| Unit Test | Vitest |
+| Unit / Integration Test | Vitest |
 | E2E Test | Playwright |
-| Deployment | Vercel 예정 |
+| Deployment | Vercel |
 
-## 4. 실행 방법
+## 4. 배포
+
+**배포 서비스:** Vercel
+
+**서비스 주소:**
+<https://sharesafe-kv3a93she-peaxxt.vercel.app>
+
+Vercel을 통해 배포했으며, 배포된 서비스에 직접 접속하여 주요 기능의 정상 작동을 확인했습니다.
+
+## 5. 실행 방법
 
 ### 1) 저장소 복제
 
@@ -93,7 +105,7 @@ npm run dev
 
 브라우저에서 터미널에 표시되는 로컬 주소로 접속합니다.
 
-## 5. 테스트
+## 6. 테스트
 
 ### Vitest
 
@@ -111,11 +123,6 @@ npm test -- --run
 npx playwright test
 ```
 
-테스트 결과 확인:
-
-- Vitest: 18개 테스트 파일, 80개 테스트 통과
-- Playwright: 13개 E2E 테스트 통과
-
 ### TypeScript 검사
 
 ```bash
@@ -128,23 +135,43 @@ npx tsc --noEmit
 npm run build
 ```
 
-## 6. 개인정보 보호
+### 테스트 결과
 
-SHARESAFE는 사용자가 업로드한 파일을 브라우저 내부에서 처리하도록 설계되었습니다.
+| 테스트 구분 | 결과 |
+|---|---:|
+| Vitest 테스트 파일 | 18개 통과 |
+| Vitest 테스트 | 80개 통과 |
+| Playwright E2E 테스트 | 13개 통과 |
+| 전체 테스트 | 93개 통과 |
+
+추가로 TypeScript 검사와 프로덕션 빌드를 완료했습니다.
+
+## 7. 개인정보 보호 및 데이터 처리
+
+SHARESAFE는 업로드된 파일을 브라우저 내부에서 처리하도록 설계했습니다.
 
 - 파일 내용을 외부 서버로 업로드하는 기능을 구현하지 않았습니다.
 - 외부 AI 분석 API를 사용하지 않습니다.
-- 민감정보의 실제 값을 콘솔에 출력하지 않도록 합니다.
+- 탐지된 실제 문자열이나 비밀키 값을 콘솔에 출력하지 않도록 설계했습니다.
 - 마스킹 결과는 원본 데이터와 분리하여 생성합니다.
 
-실제 개인정보나 실제 API Key를 사용하지 말고 테스트용 가상 데이터를 이용하는 것을 권장합니다.
+개발 및 테스트에는 실제 개인정보나 실제 API Key 대신 가상의 테스트 데이터를 사용하는 것을 권장합니다.
 
-## 7. 프로젝트 구조
+단, 정규식 기반 탐지 방식이므로 모든 민감정보를 완벽하게 탐지하거나 제거한다고 보장하지 않습니다.
+
+## 8. 프로젝트 구조
 
 ```text
 SHARESAFE/
+├── docs/
+│   ├── architecture.md
+│   ├── data-flow.md
+│   └── detection-and-masking.md
 ├── e2e/
-│   └── fixtures/
+│   ├── fixtures/
+│   ├── home.spec.ts
+│   ├── upload.spec.ts
+│   └── responsive.spec.ts
 ├── src/
 │   ├── components/
 │   ├── features/
@@ -158,17 +185,23 @@ SHARESAFE/
 │   ├── App.css
 │   ├── index.css
 │   └── main.tsx
-├── e2e/
-│   ├── home.spec.ts
-│   ├── upload.spec.ts
-│   └── responsive.spec.ts
 ├── playwright.config.ts
 ├── package.json
 ├── README.md
 └── vite.config.ts
 ```
 
-## 8. 개발 진행 현황
+## 9. 기술 문서
+
+프로젝트의 설계 및 주요 처리 로직은 다음 문서에 정리했습니다.
+
+| 문서 | 설명 |
+|---|---|
+| [시스템 아키텍처](docs/architecture.md) | 프로젝트 구조, 기술 스택, 주요 모듈 및 데이터 구조 |
+| [데이터 처리 흐름](docs/data-flow.md) | 파일 업로드부터 탐지, 마스킹, 다운로드까지의 처리 과정 |
+| [탐지 및 마스킹 정책](docs/detection-and-masking.md) | 탐지 패턴, 위험도 분류, 마스킹 기준 및 한계 |
+
+## 10. 개발 진행 현황
 
 - [x] 프로젝트 기본 구성
 - [x] 화면 및 공통 레이아웃
@@ -181,7 +214,8 @@ SHARESAFE/
 - [x] 단위 및 통합 테스트
 - [x] Playwright E2E 테스트
 - [x] 반응형 화면 테스트
-- [ ] 최종 배포 및 배포 환경 검증
+- [x] Vercel 배포 및 서비스 접속 확인
+- [x] 기술 문서 작성
 
 ---
 
